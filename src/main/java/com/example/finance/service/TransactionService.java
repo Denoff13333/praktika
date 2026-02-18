@@ -25,7 +25,7 @@ public class TransactionService {
 
     public void createTransaction(TransactionRequest request) {
 
-        User user = userRepository.findAll().get(0); // временно один пользователь
+        User user = userRepository.findAll().get(0);
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
