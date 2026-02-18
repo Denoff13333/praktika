@@ -41,16 +41,16 @@ public class SecurityConfig {
 
         http
                 .csrf(csrf -> csrf.disable())
-                // 🔥 чтобы H2 Console открывалась (она в iframe)
+                
                 .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 .authorizeHttpRequests(auth -> auth
-                        // 🔥 H2 console
+                        
                         .requestMatchers("/h2-console/**").permitAll()
-                        // auth
+                        
                         .requestMatchers("/api/auth/register").permitAll()
-                        // swagger
+                        
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        // всё остальное под BasicAuth
+                        
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
